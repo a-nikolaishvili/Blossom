@@ -9,8 +9,8 @@
 
     <!-- Link to the react calendar css -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/react-calendar@5.1.0/dist/Calendar.css">
-    <link rel="stylesheet" href="css/calendar.css">
     <link rel="stylesheet" href="css/stylesheet.css">
+    <link rel="stylesheet" href="css/calendar.css">
 </head>
 
 <body>
@@ -22,7 +22,7 @@
 
             <!-- Nickname and avatar -->
             <div class="user">
-                <span id="nickname" class="nickname">@Nickname</span>
+                <span id="nickname" class="nickname"></span>
                 <img id="avatar" src="assets/icons/avatar.png" class="avatar" alt="Profile">
             </div>
         </header>
@@ -32,7 +32,7 @@
             <!-- CALENDAR -->
             <section id="page-calendar" class="page active">
 
-                <h1 class="calendar-title">Calendar</h1>
+                <h1 class="page-title">Calendar</h1>
 
                 <div class="calendar-container">
 
@@ -83,36 +83,36 @@
             </section>
         </main>
 
-    <!-- Navigation bar -->
-    <nav class="navbar">
+        <!-- Navigation bar -->
+        <nav class="navbar">
 
-        <!-- Home button -->
-        <a class="nav-btn" href="homepage.html" aria-label="Home">
-            <span class="nav-icon" style="--icon: url('assets/icons/home.svg')"></span>
-            <span class="nav-label">Dashboard</span>
-        </a>
+            <!-- Home button -->
+            <a class="nav-btn" href="homepage.html" aria-label="Home">
+                <img class="nav-icon" src="assets/icons/home.svg" alt="">
+                <span class="nav-label">Dashboard</span>
+            </a>
 
-        <!-- Habits button -->
-        <a class="nav-btn" href="habits.html" aria-label="Habits">
-            <span class="nav-icon" style="--icon: url('assets/icons/check-circle.svg')"></span>
-            <span class="nav-label">Habits</span>
-        </a>
+            <!-- Habits button -->
+            <a class="nav-btn" href="habits.html" aria-label="Habits">
+                <img class="nav-icon" src="assets/icons/check-circle.svg" alt="">
+                <span class="nav-label">Habits</span>
+            </a>
 
-        <!-- Calendar button -->
-        <a class="nav-btn active" href="calendar.html" aria-label="Calendar">
-            <span class="nav-icon" style="--icon: url('assets/icons/calendar.svg')"></span>
-            <span class="nav-label">Calendar</span>
-        </a>
+            <!-- Calendar button -->
+            <a class="nav-btn active" href="calendar.html" aria-label="Calendar">
+                <img class="nav-icon" src="assets/icons/calendar.svg" alt="">
+                <span class="nav-label">Calendar</span>
+            </a>
 
-        <!-- Settings button -->
-        <a class="nav-btn" href="settings.html" aria-label="Settings">
-            <span class="nav-icon" style="--icon: url('assets/icons/settings.svg')"></span>
-            <span class="nav-label">Settings</span>
-        </a>
+            <!-- Settings button -->
+            <a class="nav-btn" href="settings.html" aria-label="Settings">
+                <img class="nav-icon" src="assets/icons/settings.svg" alt="">
+                <span class="nav-label">Settings</span>
+            </a>
 
-    </nav>
+        </nav>
 
-</div>
+    </div>
 
     <!-- Scripts and React -->
 

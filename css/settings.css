@@ -2,14 +2,6 @@
 
 /* SETTINGS STYLING */
 
-/* Page title */
-.settings-title {
-    font-size: 34px;
-    font-weight: 400;
-    margin-bottom: 8px;
-    letter-spacing: 0.08em;
-}
-
 /* LIst of settings */
 .settings-list {
     display: flex;
@@ -68,13 +60,6 @@
 
 /* Styling sizes for desktop */
 @media (min-width: 767px) {
-
-    /* Page title */
-    .settings-title {
-        font-size: 52px;
-        letter-spacing: 0.1em;
-        margin-bottom: 12px;
-    }
 
     /* List of settings */
     .settings-list {

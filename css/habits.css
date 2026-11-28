@@ -11,14 +11,6 @@
     margin-bottom: 16px;
 }
 
-/* Page title */
-.habits-title {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    margin-bottom: 0;
-}
-
 /* New habit button */
 .add-button {
     display: flex;
@@ -367,11 +359,6 @@
     /* Top row */
     .habits-top {
         margin-bottom: 24px;
-    }
-
-    /* Page title */
-    .habits-title {
-        font-size: clamp(28px, 2.6vw, 44px);
     }
 
     /* New habit button */

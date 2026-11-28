@@ -89,6 +89,14 @@ html, body {
     padding: 24px 20px;
 }
 
+/* Page title */
+.page h1.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0;
+}
+
 /* Space under page title */
 .page h1 {
     margin-bottom: 8px;
@@ -185,6 +193,11 @@ html, body {
     /* Header is now top of wide right column */
     .header {
         display: contents;
+    }
+
+    /* Page title slightly bigger font */
+    .page h1.page-title {
+        font-size: clamp(28px, 2.6vw, 44px);
     }
 
     /*  Pages is lower part of wide right column */
