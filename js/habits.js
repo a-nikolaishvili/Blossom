@@ -14,6 +14,9 @@ let currentCategory = "All";
 // Count the loads so an old, slow answer can't replace a newer one
 let loadCount = 0;
 
+// Whether list is in deletion mode or not
+let deleting = false;
+
 // Clear the saved login and goes back to the login page
 function goToLogin() {
     localStorage.removeItem("ticket");
@@ -107,6 +110,14 @@ function showHabit(habit) {
     // Tick the habit off when the box is clicked
     button.onclick = function() {
         markDone(habit.habit_id, button);
+    };
+
+    // Delete the habit when its delete button is clicked (only visible in deletion mode)
+    const deleteButton = row.querySelector(".habit-delete");
+    deleteButton.setAttribute("aria-label", "Delete " + habit.habit_name);
+
+    deleteButton.onclick = function() {
+        deleteHabit(habit.habit_id, habit.habit_name, deleteButton);
     };
 
     document.getElementById("habit-list").appendChild(row);
@@ -203,6 +214,62 @@ async function markDone(habitId, button) {
     }
 
     button.disabled = false;
+}
+
+// Turn deletion mode on or off
+function setDeleteMode(on) {
+    deleting = on;
+
+    // The "deleting" class makes the CSS swap the checkboxes for delete buttons
+    document.getElementById("habit-list").classList.toggle("deleting", on);
+
+    // Update the delete button next to "New Habit"
+    const button = document.getElementById("toggle-delete");
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    button.setAttribute("aria-label", on ? "Finish deleting habits" : "Delete habit");
+    button.querySelector(".add-text").textContent = on ? "Done" : "Delete Habit";
+    button.querySelector(".add-plus").textContent = on ? "\u2713" : "\u2212";
+}
+
+// Ask the server to delete a habit, then show the updated list
+async function deleteHabit(habitId, habitName, button) {
+
+    // Ask first, because the app has no way to undo a deletion
+    if (!confirm('Delete "' + habitName + '"?')) {
+        return;
+    }
+
+    // Turn off the button while deleting so it can't be clicked twice
+    button.disabled = true;
+    setMessage("message", "", false);
+
+    let deleted = false;
+
+    try {
+        const result = await callHabits("HABIT_DELETE", { habit_id: habitId });
+
+        if (!result) {
+            return;
+        }
+
+        if (Number(result.status) === 1) {
+            deleted = true;
+        } else {
+            console.log(result.error);
+        }
+
+        // If something goes wrong (for example, no connection), write a note to the Console
+    } catch (error) {
+        console.log("Could not delete the habit: " + error.message);
+    }
+
+    if (deleted) {
+        // Reload the list, the deleted habit is now gone
+        refreshHabits();
+    } else {
+        setMessage("message", "Could not delete that. Please try again.", false);
+        button.disabled = false;
+    }
 }
 
 // Open the pop-up for a new habit
@@ -305,6 +372,11 @@ document.getElementById("category-tabs").onclick = function(event) {
 
 // Open and close the new habit pop-up, and send the form
 document.getElementById("open-add").onclick = openAddDialog;
+
+// Turn deletion mode on and off
+document.getElementById("toggle-delete").onclick = function() {
+    setDeleteMode(!deleting);
+};
 
 document.getElementById("cancel-add").onclick = function() {
     document.getElementById("add-dialog").close();

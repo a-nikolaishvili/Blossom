@@ -47,6 +47,67 @@
     background: #5d705c; /* Darker green */
 }
 
+/* Buttons next to each other on the right of the top row */
+.habits-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Delete button while deletion mode is on (red instead of green) */
+.delete-button[aria-pressed="true"] {
+    background: #a34a4a; /* Dull red */
+}
+
+/* Hover for delete button while in deletion mode */
+.delete-button[aria-pressed="true"]:hover {
+    background: #8d3f3f; /* Darker red */
+}
+
+/* Round delete button on each habit (only shown in deletion mode) */
+.habit-delete {
+    display: none;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: #a34a4a; /* Dull red */
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Trash icon inside the delete button */
+.habit-delete-icon {
+    display: block;
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    filter: invert(1); /* Make it white */
+}
+
+/* Hovering over delete buttons in deletion mode */
+.habit-delete:hover {
+    background: #8d3f3f; /* Darker red */
+}
+
+/* Disabled while deleting */
+.habit-delete:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* Delete mode: Hide the checkboxes and show the delete buttons */
+.habit-list.deleting .habit-check {
+    display: none;
+}
+
+/* Habits to be deleted */
+.habit-list.deleting .habit-delete {
+    display: grid;
+}
+
 /* Category filter: Row of tabs that wraps if needed */
 .category-tabs {
     display: flex;
@@ -376,6 +437,17 @@
     /* Plus sign */
     .add-plus {
         font-size: clamp(24px, 2.2vw, 36px);
+    }
+
+    /* Space between the two top buttons */
+    .habits-buttons {
+        gap: 16px;
+    }
+
+    /* Delete button on each habit, same size as the checkbox picture */
+    .habit-delete {
+        width: clamp(30px, 2.8vw, 46px);
+        height: clamp(30px, 2.8vw, 46px);
     }
 
     /* Category tabs sit in one row, starting on the left */

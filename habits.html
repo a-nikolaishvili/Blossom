@@ -39,11 +39,22 @@
                 <!-- Title -->
                 <h1 class="page-title">My Habits</h1>
 
-                <!-- New habit button -->
-                <button type="button" id="open-add" class="add-button">
-                    <span class ="add-plus" aria-hidden="true">+</span>
-                    <span class="add-text">New Habit</span>
-                </button>
+                <!-- New habit and delete habit buttons -->
+                <div class="habit-buttons">
+
+                    <!-- New habit button -->
+                    <button type="button" id="open-add" class="add-button" aria-label="New habit">
+                        <span class ="add-plus" aria-hidden="true">+</span>
+                        <span class="add-text">New Habit</span>
+                    </button>
+
+                    <!-- Delete habit button -->
+                    <button type="button" id="toggle-delete" class="add-button delete-button" aria-label="Delete habit" aria-pressed="false">
+                        <span class="add-plus" aria-hidden="true">&minus;</span>
+                        <span class="add-text">Delete Habit</span>
+                    </button>
+
+                </div>
 
             </div>
 
@@ -178,6 +189,11 @@
         <span class="habit-name"></span>
         <button type="button" class="habit-check" aria-label="Mark as done" aria-pressed="false">
             <img class="habit-box" src="assets/icons/square.svg" alt="">
+        </button>
+
+        <!-- Only show in deletion mode -->
+        <button type="button" class="habit-delete" aria-label="Delete habit">
+            <img class="habit-delete-icon" src="assets/icons/trash-2.svg" alt="">
         </button>
     </li>
 </template>
