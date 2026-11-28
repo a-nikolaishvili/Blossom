@@ -58,6 +58,26 @@
 
             </div>
 
+            <!-- Daily goal (how many habits to finish each day to keep the streak) -->
+            <form id="goal-form" class="goal-card" novalidate>
+
+                <!-- Text for goal setter -->
+                <div class="goal-text">
+                    <label for="goal-input" class="goal-title">Daily Goal</label>
+                    <p class="goal-help">Habits to finish each day to keep your streak</p>
+                </div>
+
+                <!-- Controls for goal setter -->
+                <div class="goal-controls">
+                    <input type="number" id="goal-input" class="goal-input" min="1" max="50" step="1" inputmode="numeric" disabled>
+                    <button type="submit" id="save-goal" class="goal-save" disabled>Save</button>
+                </div>
+
+            </form>
+
+            <!-- Message for the daily goal -->
+            <p id="goal-message" class="form-message" role="alert"></p>
+
             <!-- Category filter -->
             <div id="category-tabs" class="category-tabs">
                 <button type="button" class="category-tab active" data-category="All">All</button>

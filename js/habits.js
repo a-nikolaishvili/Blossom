@@ -17,7 +17,11 @@ let loadCount = 0;
 // Whether list is in deletion mode or not
 let deleting = false;
 
-// Clear the saved login and goes back to the login page
+// Smallest and largest possible daily goal
+const GOAL_MIN = 1;
+const GOAL_MAX = 50;
+
+// Clear the saved login and go back to the login page
 function goToLogin() {
     localStorage.removeItem("ticket");
     localStorage.removeItem("username");
@@ -43,7 +47,7 @@ function setMessage(id, text, isSuccess) {
     }
 }
 
-// Send a request to habits.php and returns the answer as an object
+// Send a request to habits.php and return the answer as an object
 // fields holds the extra values for this request, for example { habit_id: 5 }
 // Return null if the user was sent to the login page
 async function callHabits(functionName, fields) {
@@ -123,7 +127,7 @@ function showHabit(habit) {
     document.getElementById("habit-list").appendChild(row);
 }
 
-// Get today's habits for the chosen category and shows them
+// Get today's habits for the chosen category and show them
 async function loadHabits() {
     const list = document.getElementById("habit-list");
     const empty = document.getElementById("empty-message");
@@ -169,6 +173,92 @@ function refreshHabits() {
     loadHabits().catch(function(error) {
         console.log("Loading habits failed: " + error.message);
     });
+}
+
+// Get user's daily goal and show it in the goal box
+async function loadGoal() {
+    const input = document.getElementById("goal-input");
+    const button = document.getElementById("save-goal");
+
+    try {
+        const result = await callHabits("SHOW_GOAL", {});
+
+        if (!result) {
+            return;
+        }
+
+        if (result.error) {
+            console.log(result.error);
+            setMessage("goal-message", "Could not load your daily goal.", false);
+            return;
+        }
+
+        // Show the goal and let the user change it
+        input.value = result.goal;
+        input.disabled = false;
+        button.disabled = false;
+
+        // If something goes wrong (for example, no connection), tell the user
+    } catch (error) {
+        console.log("Could not load the goal: " + error.message);
+        setMessage("goal-message", "Could not reach the server. Please try again.", false);
+    }
+}
+
+// Load daily goal and make sure an unexpected error is written to the Console
+function refreshGoal() {
+    loadGoal().catch(function(error) {
+        console.log("Loading the goal failed: " + error.message);
+    });
+}
+
+// Check the goal, then ask the server to save it
+async function saveGoal(event) {
+
+    // Stop the browser from reloading the page when the form is submitted
+    event.preventDefault();
+
+    const input = document.getElementById("goal-input");
+    const button = document.getElementById("save-goal");
+    const goal = Number(input.value);
+
+    // Check done in the browser first (the server checks again)
+    if (input.value.trim() === "" || !Number.isInteger(goal) || goal < GOAL_MIN || goal > GOAL_MAX) {
+        setMessage("goal-message", "Please enter a whole number from " + GOAL_MIN + " to " + GOAL_MAX + ".", false);
+        return;
+    }
+
+    // Turn off the button while saving, and clear old messages
+    button.disabled = true;
+    setMessage("goal-message", "", false);
+
+    let saved = false;
+
+    try {
+        const result = await callHabits("STORE_GOAL", { new_goal: goal });
+
+        if (!result) {
+            return;
+        }
+
+        if (Number(result.status) === 1) {
+            saved = true;
+        } else {
+            console.log(result.error);
+        }
+
+        // If something goes wrong (for example, no connection), write a note to the Console
+    } catch (error) {
+        console.log("Could not save the goal: " + error.message);
+    }
+
+    if (saved) {
+        setMessage("goal-message", "Goal saved! Finish " + goal + (goal === 1 ? " habit" : " habits") + " a day to keep your streak.", true);
+    } else {
+        setMessage("goal-message", "Could not save your goal. Please try again.", false);
+    }
+
+    button.disabled = false;
 }
 
 // Tell the server a habit was done today, then tick the box
@@ -283,7 +373,7 @@ function openAddDialog() {
     document.getElementById("habit-name").focus();
 }
 
-// Check the new habit form, then asks the server to add it
+// Check the new habit form, then ask the server to add it
 async function addHabit(event) {
 
     // Stop the browser from reloading the page when the form is submitted
@@ -352,20 +442,27 @@ async function addHabit(event) {
     saveButton.disabled = false;
 }
 
+// Page setup (when the habit page loads)
+
 // Choose a category: Highlight its tab and load its habits
 document.getElementById("category-tabs").onclick = function(event) {
+
+    // Find which tab was clicked
     const tab = event.target.closest(".category-tab");
 
     if (!tab) {
         return;
     }
 
+    // Remember the category so loadHabits() asks the server for it
     currentCategory = tab.dataset.category;
 
+    // Highlight the clicked tab and remove the highlight from the others
     for (const other of document.querySelectorAll(".category-tab")) {
         other.classList.toggle("active", other === tab);
     }
 
+    // Clear any old messages, then load habits for this category
     setMessage("message", "", false);
     refreshHabits();
 };
@@ -378,14 +475,22 @@ document.getElementById("toggle-delete").onclick = function() {
     setDeleteMode(!deleting);
 };
 
+// Cancel form button (closes form without saving)
 document.getElementById("cancel-add").onclick = function() {
     document.getElementById("add-dialog").close();
 };
 
+// New habit form (send to server when submitted)
 document.getElementById("add-form").onsubmit = addHabit;
 
-// Fill in the username
+// Daily goal form: Check it and save it when submitted
+document.getElementById("goal-form").onsubmit = saveGoal;
+
+// Fill in the username in the header
 displayProfile();
 
 // Show today's habits (this also logs the user out if the ticket is no longer valid)
 refreshHabits();
+
+// Show the user's daily goal in the goal box
+refreshGoal();

@@ -47,6 +47,97 @@
     background: #5d705c; /* Darker green */
 }
 
+/* Daily goal */
+.goal-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    background: #ffffff; /* White */
+    border: 1px solid #00000014; /* Faint grey */
+    border-radius: 12px;
+}
+
+/* Text for daily goal */
+.goal-text {
+    min-width: 0;
+}
+
+/* Title for daily goal */
+.goal-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* Daily goal explanation */
+.goal-help {
+    margin-top: 2px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* Number box and save button for daily goal */
+.goal-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Number box for daily goal */
+.goal-input {
+    width: 64px;
+    padding: 8px;
+    background: #f7f5f0; /* Almost white */
+    color: #4a3a3a; /* Dusty brown */
+    border: 1px solid #00000014; /* Faint grey */
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Highlight box being typed in */
+.goal-input:focus {
+    outline: 2px solid #6b7f6a; /* Dark green */
+    outline-offset: 1px;
+}
+
+/* Number box before the goal has loaded */
+.goal-input:disabled {
+    opacity: 0.6;
+}
+
+/* Save button for daily goal */
+.goal-save {
+    padding: 8px 16px;
+    background: #6b7f6a; /* Dark green */
+    color: #ffffff; /* White */
+    border: 1px solid #00000014; /* Faint grey */
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+/* Hovering over daily goal save button */
+.goal-save:hover {
+    background: #5d705c; /* Darker green */
+}
+
+/* Save button while loading or saving */
+.goal-save:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 /* Buttons next to each other on the right of the top row */
 .habits-buttons {
     display: flex;
@@ -448,6 +539,35 @@
     .habit-delete {
         width: clamp(30px, 2.8vw, 46px);
         height: clamp(30px, 2.8vw, 46px);
+    }
+
+    /* Daily goal box */
+    .goal-card {
+        margin-bottom: 24px;
+        padding: clamp(14px, 1.6vw, 26px) clamp(20px, 2vw, 36px);
+        border-radius: 999px;
+    }
+
+    /* Title for daily goal */
+    .goal-title {
+        font-size: clamp(16px, 1.6vw, 28px);
+    }
+
+    /* Explanation for daily goal */
+    .goal-help {
+        font-size: clamp(13px, 1.2vw, 20px);
+    }
+
+    /* Input daily goal */
+    .goal-input {
+        width: clamp(64px, 6vw, 96px);
+        font-size: clamp(16px, 1.6vw, 28px);
+    }
+
+    /* Save daily goal */
+    .goal-save {
+        padding: clamp(8px, 0.8vw, 14px) clamp(16px, 1.6vw, 28px);
+        font-size: clamp(14px, 1.4vw, 24px);
     }
 
     /* Category tabs sit in one row, starting on the left */
