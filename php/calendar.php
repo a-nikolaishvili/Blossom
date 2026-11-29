@@ -137,7 +137,7 @@ function store_log() : void {
 
     $habitCount = (int)$query->fetchColumn();
 
-    $goal_met = ($habitCount >= (int)$daily_goal);
+    $goal_met = ($habitCount >= (int)$daily_goal) ? 1 : 0;
 
     //either update or insert depending on whether log already exists
     $query = $pdo->prepare("SELECT log_id FROM daily_logs WHERE user_id = :id AND log_date = :date");
