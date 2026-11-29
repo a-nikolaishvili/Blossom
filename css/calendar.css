@@ -220,3 +220,13 @@
     opacity: 035;
     cursor: not-allowed;
 }
+
+.goal-completed {
+    color: #4a8c55;
+    font-weight: 600;
+}
+
+.goal-incomplete {
+    color: #b65c5c;
+    font-weight: 600;
+}
