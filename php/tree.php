@@ -10,6 +10,7 @@
 //initialise db
 require_once "db.php";
 require_once __DIR__ . '/user_time.php';
+require_once __DIR__ . '/user_time.php';
 global $pdo;
 
 $userID = $_POST["user_id"] ?? "";

@@ -44,6 +44,7 @@
 //initialise db
 require_once "db.php";
 require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/user_time.php';
 
 if (isset($_POST['ticket'])) {
     $ticketUser = check_ticket($_POST['ticket']);

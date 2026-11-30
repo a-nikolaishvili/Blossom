@@ -39,7 +39,7 @@
 //initialise db
 require_once "db.php";
 require_once "session.php";
-
+require_once __DIR__ . '/user_time.php';
 
 $temp = check_ticket($_POST['ticket'] ?? '');
 if ($temp === null) {
