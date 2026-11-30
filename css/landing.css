@@ -327,12 +327,25 @@ html, body {
 @media (max-width: 766px) {
     .landing-header {
         padding: 16px 18px;
+        flex-direction: column;
+        gap: 10px;
     }
     .landing-logo img {
         height: 32px;
     }
+    .landing-nav {
+        width: 100%;
+    }
+    .landing-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 8px;
+    }
+    .landing-nav li + li {
+        border-left: none;
+    }
     .landing-link {
-        padding: 4px 10px;
+        padding: 4px 12px;
         font-size: 14px;
     }
     .landing-section.hero {
@@ -340,19 +353,68 @@ html, body {
         gap: 32px;
         padding: 24px 16px 48px;
     }
-    .hero-text h1 {
-        font-size: 2rem;
-    }
-
-    .hero-phones {
+    .hero-text{
         flex: none;
         width: 100%;
-        max-width: none;
+    }
+    .hero-text h1 {
+        font-size: 1.5rem;
+    }
+    .hero-photos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        gap: 6px;
+        padding: 0;
+    }
+    .hero-photo {
+        flex: 1 1 0;
+        width: 0;
+        min-width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .what-section {
+        padding: 40px 16px 48px;
+    }
+    .features {
+        flex-direction: column;
+        gap: 32px;
+        margin-bottom: 40px;
+    }
+    .what-row {
+        flex-direction: column;
+        gap: 32px;
+    }
+    .what-text, .agenda-photo {
+        flex: none;
+        width: 100%;
+    }
+    .what-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-section {
+        padding: 40px 16px 48px;
+    }
+    .about-section h2 {
+        font-size: 1.5rem;
+    }
+    .team {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .landing-footer {
+        padding: 32px 16px 24px;
+    }
+    .footer-nav ul {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+    .footer-link {
+        padding: 2px;
     }
 }
-
-
-
-
-
-
