@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/session.php';
-
+require_once __DIR__ . '/user_time.php';
 /**
  * Sends GET request Open-Meteo API
  * @param string $url API URL with parameters

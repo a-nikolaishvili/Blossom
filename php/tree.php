@@ -9,6 +9,8 @@
 
 //initialise db
 require_once "db.php";
+require_once __DIR__ . '/user_time.php';
+require_once __DIR__ . '/user_time.php';
 global $pdo;
 
 $userID = $_POST["user_id"] ?? "";
@@ -30,7 +32,7 @@ if(!$treeGrowth) {
     $query = $pdo->prepare("INSERT INTO trees (user_id, growth_points, growth_stage, last_growth_date) VALUES (:user_id,0,1,:today)");
     $query->execute([
         'user_id' => $userID,
-        'today' => date("Y-m-d")
+        'today' => get_user_date($userID)
     ]);
     $treeGrowth = 1;
 }
