@@ -1,4 +1,5 @@
 <?php
+//Evelyne Pigeon, 261298520
 /**To call: use POST with functionName = ... and parameters needed:
  *  BUY:
  *      Input parameters: "user_id", "item_id"
@@ -262,7 +263,7 @@ function show_streak() : void
         exit;
     }
 
-    $query = $pdo->prepare("SELECT current_streak, last_streak_date FROM users WHERE user_id = :user_id");
+    $query = $pdo->prepare("SELECT current_streak, last_streak_date, daily_goal, coins FROM users WHERE user_id = :user_id");
     $query->execute([
         'user_id' => $userID
     ]);
@@ -308,15 +309,110 @@ function show_streak() : void
             echo json_encode($response);
             exit;
         }
-        else {
-            $response = [
-                'streak' => 0,
-                'consumed' => 0
-            ];
-            echo json_encode($response);
-            exit;
+        else { //set user streak to 0
+            $query = $pdo->prepare("
+            UPDATE users 
+            SET current_streak = 0
+            WHERE user_id = :user_id");
+            $query->execute([
+                'user_id' => $userID,
+            ]);
         }
     }
+    //check if habitCount >= daily goal && last_streak_date !== today
+    $query = $pdo->prepare("
+        SELECT COUNT(*) 
+            FROM habits 
+        WHERE user_id = :id 
+            AND is_active = 1 
+            AND last_completion_date = :today
+");
+
+    $query->execute([
+        'today' => $today,
+        'id'    => $userID
+    ]);
+
+    $habitCount = (int)$query->fetchColumn();
+
+        if ($habitCount >= (int)$streakInfo['daily_goal'] && $streakInfo['last_streak_date'] !== $today) { //goal reached: add/reset streak, coin, tree + tree stage check + TODO: daily logs??
+            //daily goal reached: needs update
+            $needsUpdate = 1;
+            //check streak is continuous
+            $yesterday = get_user_date($userID, 'yesterday');
+            if ($streakInfo['last_streak_date'] === $yesterday) {
+                $newStreak = (int)$streakInfo['current_streak'] + 1;
+                //calculate coins. 1.2 multiplier per week of streak
+                $weeksCompleted = intdiv($newStreak, 7);
+                $coinsEarned = 5 + ($weeksCompleted * 1.2);
+                $newCoins = $streakInfo['coins'] + (int)$coinsEarned;
+
+                $query = $pdo->prepare("
+                UPDATE users 
+                SET current_streak = :streak, 
+                    coins = :coins, 
+                    last_streak_date = :today 
+                WHERE user_id = :id
+            ");
+
+                $query->execute([
+                    'streak' => $newStreak,
+                    'coins' => $newCoins,
+                    'today' => $today,
+                    'id' => $userID, //
+                ]);
+            } else { //break streak and add 5 coins.
+                $newCoins = $streakInfo['coins'] + 5;
+                $query = $pdo->prepare("
+                UPDATE users 
+                SET current_streak = 1, 
+                    last_streak_date = :today,
+                    coins = :coins
+                WHERE user_id = :id
+            ");
+                $query->execute([
+                    'today' => $today,
+                    'id' => $userID,
+                    'coins' => $newCoins]);
+
+            }
+
+            //tree
+            //stores points needed to "grow" from stage. ex: [1,4,9,16,23,30]=>(1,3,5,7,7,7 )means 1 point needed to grow from stage 1->2, 3+1 points needed for 2->3...
+            $stage_to_points = [1, 4, 9, 16, 23, 30];
+
+            $query = $pdo->prepare("SELECT growth_points, growth_stage, last_growth_date FROM trees WHERE user_id = :id");
+            $query->execute(['id' => $userID]);
+            $treeData = $query->fetch(PDO::FETCH_ASSOC);
+
+            $currentStage = (int)$treeData['growth_stage'];
+            $nextPoints = (int)$treeData['growth_points'] + 1;
+            $pointsNeeded = $stage_to_points[$currentStage - 1] ?? null; //if reached max -> nothing
+
+            if ($pointsNeeded !== null && $nextPoints >= $pointsNeeded) {
+                $query = $pdo->prepare("
+                UPDATE trees 
+                SET growth_points = :nextPoints, 
+                    growth_stage = :nextStage, 
+                    last_growth_date = :today 
+                WHERE user_id = :id
+            ");
+                $query->execute([
+                    'nextPoints' => $nextPoints,
+                    'nextStage' => ((int)$currentStage+1),
+                    'today' => $today,
+                    'id' => $userID,
+                ]);
+            } else {
+                $query = $pdo->prepare("
+                UPDATE trees 
+                SET growth_points = :nextPoints
+                WHERE user_id = :id
+            ");
+                $query->execute(['id' => $userID, 'nextPoints' => $nextPoints]);
+            }
+        }
+
     $response = [
         'streak' => $streakInfo['current_streak'],
         'consumed' => 0
