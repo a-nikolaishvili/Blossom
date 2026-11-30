@@ -320,13 +320,20 @@ try {
 
     if ($action === 'get_weather') {
         $date = $_POST['date'] ?? null;
+
         if ($date !== null) {
             if (!is_string($date) || !valid_weather_date($date)) {
                 weather_response(false, 'Invalid date', [], 400);
             }
         }
+
+        $today = get_user_date($user_id);
+        $date = $date ?? $today;
+
         $weather = get_weather($user_id, $date);
-        if ($weather === null) {
+
+        // Only fetch new weather for today
+        if ($weather === null && $date === $today) {
             $location = get_location($user_id);
 
             if ($location !== null) {
@@ -343,6 +350,7 @@ try {
                 );
             }
         }
+
         weather_response(true, 'Weather retrieved', [
             'weather' => $weather
         ]);
