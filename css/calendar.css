@@ -4,7 +4,6 @@
     --cal-sage: #e3e7dc;
     --cal-blush:#d2bab1;
     --cal-line:#e6e2d9;
-    padding: 16px;
     color: var(--cal-ink);
 }
 
@@ -217,7 +216,7 @@
 }
 
 .mood-btn:disabled {
-    opacity: 035;
+    opacity: 0.35;
     cursor: not-allowed;
 }
 
