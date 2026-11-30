@@ -58,6 +58,9 @@ switch ($method) {
     case "SHOW_HABITS" :
         show_habits();
         break;
+    case "HABIT_DELETE":
+        habit_delete();
+        break;
     case "SHOW_GOAL" :
         show_goal();
         break;
@@ -463,5 +466,42 @@ function habit_added(): void
         ]);
         exit;
     }
+}
+
+function habit_delete(): void {
+    global $pdo;
+    $userID = $_POST["user_id"] ?? "";
+    $habitID = $_POST["habit_id"] ?? "";
+
+    if ($userID == "" || $habitID == "") {
+        echo json_encode([
+            'status' => 0,
+            'error' => "Invalid user_id or habit_id"
+        ]);
+        exit;
+    }
+
+    $query = $pdo->prepare("
+        UPDATE habits SET is_active = 0
+        WHERE habit_id = :habit_id AND user_id = :user_id AND is_active = 1
+    ");
+
+    $query->execute([
+        'habit_id' => $habitID,
+        'user_id' => $userID
+    ]);
+
+    if ($query->rowCount() == 0) {
+        echo json_encode([
+            'status' => 0,
+            'error' => "Habit not found or already deleted"
+        ]);
+        exit;
+    }
+
+    echo json_encode([
+        'status' => 1
+    ]);
+    exit;
 }
 ?>

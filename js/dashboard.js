@@ -106,7 +106,14 @@ function loadCoins() {
 function loadStreak(callback) {
     var params = "functionName=SHOW_STREAK&user_id=" + userId;
     request(SHOP_URL, params, function(data) {
-        document.getElementById("streak").textContent = data.streak;
+        var streak = Number(data.streak);
+        document.getElementById("streak").textContent = streak;
+        var flower = document.getElementById("flower-icon");
+        if (streak === 0) {
+            flower.src = "assets/icons/sad-streak.png";
+        } else {
+            flower.src = "assets/icons/happy-streak.png";
+        }
         if (Number(data.consumed) === 1) {
             alert("A watering can saved your streak!");
         }
@@ -156,6 +163,10 @@ function createShopItem(item) {
     card.type = "button";
     var image = document.createElement("img");
     image.src = relativePath(item.image_path).replace("assets/", "assets/icons/").replace(".png", "-icon.png");
+    if(item.image_path === "/home/cs307-user/app/assets/watering-can.png") {
+        card.title = "Be proactive and stay on top of things! A bought watering can will save your streak for a day!";
+    }
+    
 
     image.className = "item-image";
     image.alt = item.item_name;

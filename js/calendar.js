@@ -7,12 +7,40 @@ const API = {
 
 function getTicket() { return localStorage.getItem("ticket"); }
 
+function displayProfile() {
+    const username = localStorage.getItem("username");
+    document.getElementById("nickname").textContent = "@" + (username || "User");
+}
+
+function goToLogin() {
+    localStorage.removeItem("ticket");
+    localStorage.removeItem("username");
+    window.location.href = "login.html";
+}
 async function post(url, data) {
+    if (!getTicket()) {
+        goToLogin();
+        throw new Error("Missing ticket");
+    }
+
     const response = await fetch(url, {
         method: "POST",
         body: new URLSearchParams(data)
     });
-    return response.json();    
+
+    if (response.status === 401) {
+        goToLogin();
+        throw new Error("Invalid ticket");
+    }
+
+    const result = await response.json();
+
+    if (result.error === "Invalid ticket" ||
+        result.error === "Invalid Ticket") {
+        goToLogin();
+        throw new Error("Invalid ticket");
+    }
+    return result;
 }
 
 /* Mood faces */
@@ -118,8 +146,9 @@ async function saveMood(value) {
                 return;
         }
         moods[dateKey(new Date())] = value;
-        windows.dispatchEvent(new Event("moodchange"));
+        window.dispatchEvent(new Event("moodchange"));
         showMood();
+        showDetails(dateKey(selectedDate));
     }
     catch (e) {
         console.error("Could not save mood", e);
@@ -147,17 +176,22 @@ async function getWeather(key) {
 }
 
 // Habits getter
-async function getCompleted(key) {
-    try{
-        const data = await post(API.habits, 
-            {functionName: "HABIT_COUNT", ticket: getTicket(), date: key });
-            if (data.count !== undefined) {
-                return data.count;
-            }    
+async function getGoal(key) {
+    try {
+        const data = await post(API.calendar, {
+            functionName: "SHOW_LOG",
+            ticket: getTicket(),
+            date: key
+        });
+
+        if (data.goal_met != null) {
+            return Number(data.goal_met);
+        }
     }
     catch (e) {
-        console.error("Could not load completed tasks", e)
+        console.error("Could not load daily goal", e);
     }
+
     return null;
 }
 
@@ -188,26 +222,33 @@ function showMood() {
 }
 
 async function showDetails(key) {
-    const results = await Promise.all([getCompleted(key), getWeather(key)]);
+    const results = await Promise.all([getGoal(key), getWeather(key)]);
     if (key !== dateKey(selectedDate)) {
         return;
     }
 
-    const completed = results[0];
-    document.getElementById("cal-tasks").textContent =
-        completed === null ? "--" : completed 
-            + (completed === 1 ? "tasks" : " tasks");
-    
-        const weather = results[1];
-        const icon = document.getElementById("cal-weather-icon");
-        const img = weather ? weatherImg(weather.weather) : null;
-        document.getElementById("cal-temp").textContent =
-            weather ? Math.round(weather.temperature) + "°C" : "--";
-        icon.style.display = img ? "" : "none";
-        if (img) {
-            icon.src = img;
-            icon.alt = weather.weather;
-        }
+    const goal = results[0];
+    const goalElement = document.getElementById("cal-goal");
+    if (goal === null) {
+        goalElement.textContent = "--";
+    } else if (goal === 1) {
+        goalElement.textContent = "Completed";
+    } else {
+        goalElement.textContent = "Not completed";
+    }
+    goalElement.classList.toggle("goal-completed", goal === 1);
+    goalElement.classList.toggle("goal-incomplete", goal === 0);
+
+    const weather = results[1];
+    const icon = document.getElementById("cal-weather-icon");
+    const img = weather ? weatherImg(weather.weather) : null;
+    document.getElementById("cal-temp").textContent =
+        weather ? Math.round(weather.temperature) + "°C" : "--";
+    icon.style.display = img ? "" : "none";
+    if (img) {
+        icon.src = img;
+        icon.alt = weather.weather;
+    }
 }
 
 // Select day and display
@@ -219,7 +260,7 @@ function showDay() {
 
     showMood();
 
-    document.getElementById("cal-tasks").textContent = "--";
+    document.getElementById("cal-goal").textContent = "--";
     document.getElementById("cal-temp").textContent = "--";
     document.getElementById("cal-weather-icon").style.display = "none";
     showDetails(dateKey(selectedDate));
@@ -257,5 +298,6 @@ window.addEventListener("datechange", function (e) {
     showDay();
 });
 
+displayProfile();
 showDay();
 loadMoods();

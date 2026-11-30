@@ -327,7 +327,21 @@ try {
         }
         $weather = get_weather($user_id, $date);
         if ($weather === null) {
-            weather_response(false, 'Weather unavailable', [], 404);
+            $location = get_location($user_id);
+
+            if ($location !== null) {
+                $weather = fetch_weather(
+                    $location['latitude'],
+                    $location['longitude']
+                );
+
+                save_weather(
+                    $user_id,
+                    $weather['log_date'],
+                    $weather['weather'],
+                    $weather['temperature']
+                );
+            }
         }
         weather_response(true, 'Weather retrieved', [
             'weather' => $weather

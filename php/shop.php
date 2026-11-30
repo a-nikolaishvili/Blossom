@@ -287,7 +287,8 @@ function show_streak() : void
             'user_id' => $userID
         ]);
         $wateringCan = $query->fetchColumn();
-        if($wateringCan) {
+        $before_yesterday = (new DateTime())->modify('-2 day')->format('Y-m-d');
+        if($wateringCan && $streakInfo['last_streak_date'] === $before_yesterday) {
             $query = $pdo->prepare("DELETE FROM purchases WHERE purchase_id = :purchase_id");
             $query->execute([
                 'purchase_id' => $wateringCan

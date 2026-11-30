@@ -245,7 +245,7 @@ elseif ($action === 'forgot_password') {
     $user = find_user($email);
 
     if ($user) {
-        $code = create_code($user['user_id'], 'email_verifications');
+        $code = create_code($user['user_id']);
         try {
             send_email($email, $code, 'Blossom Password Reset');
         } catch (Exception $e) {
@@ -262,14 +262,14 @@ elseif ($action === 'reset_password') {
     }
     $user = find_user($email);
 
-    if (!$user || !check_code($user['user_id'], $code, 'email_verifications')) {
+    if (!$user || !check_code($user['user_id'], $code)) {
         output(false, 'Invalid or expired code', 400);
     }
 
     $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
     $stmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE user_id = ?");
     $stmt->execute([$newHash, $user['user_id']]);
-    delete_code($user['user_id'], 'email_verifications');
+    delete_code($user['user_id']);
     $stmt = $pdo->prepare("DELETE FROM tickets WHERE user_id = ?");
     $stmt->execute([$user['user_id']]);
 
