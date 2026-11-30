@@ -68,7 +68,6 @@
     letter-spacing: 0.04em;
     text-align: center;
     opacity: 0.7;
-    visibility: hidden;
 }
 
 /* Green panel under tree for stats and shop */
@@ -249,7 +248,7 @@
     .tree-note {
         margin-top: 16px;
         font-size: clamp(13px, 1.2vw, 18px);
-        visibility: visible;
+        visibility: hidden;
     }
 
     /* Green panel to right of tree */
