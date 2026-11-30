@@ -106,7 +106,14 @@ function loadCoins() {
 function loadStreak(callback) {
     var params = "functionName=SHOW_STREAK&user_id=" + userId;
     request(SHOP_URL, params, function(data) {
-        document.getElementById("streak").textContent = data.streak;
+        var streak = Number(data.streak);
+        document.getElementById("streak").textContent = streak;
+        var flower = document.getElementById("flower-icon");
+        if (streak === 0) {
+            flower.src = "assets/icons/sad-streak.png";
+        } else {
+            flower.src = "assets/icons/happy-streak.png";
+        }
         if (Number(data.consumed) === 1) {
             alert("A watering can saved your streak!");
         }

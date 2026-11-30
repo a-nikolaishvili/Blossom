@@ -6,3 +6,6 @@ home.svg, settings.svg icons used in
 the navigation bar were downloaded 
 from 
 Feather: https://feathericons.com/.
+
+Most of PHP and SQL code written by Ana was learned from:
+https://www.w3schools.com/
