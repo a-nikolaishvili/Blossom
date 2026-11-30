@@ -2,25 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="keywords" content="COMP307 project blossom app">
+    <meta name="description" content="COMP 307 Project: Blossom Register Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <link rel="stylesheet" href="css/login.css">
     <title>Blossom</title>
 </head>
 <body>
-    <h2>Register</h2>
-    <form id="registerForm">
-        <input type="text" id="firstName" placeholder="First name" required>
-        <input type="text" id="lastName" placeholder="Last name" required>
-        <input type="text" id="username" placeholder="Username" required>
-        <input type="email" id="email" placeholder="Email" required>
-        <input type="password" id="password" placeholder="Password" minlength="8" required>
-        <button type="submit">Register</button>
-    </form>
-    <form id="verifyForm" hidden>
-        <h3>Verify your email</h3>
-        <input type="text" id="code" placeholder="Verification code" maxlength="6" required>
-        <button type="submit">Verify</button>
-    </form>
-    <p id="message"></p>
-
+    <div class="pop-up">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="firstName" placeholder="First name" required>
+            <input type="text" id="lastName" placeholder="Last name" required>
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" minlength="8" required>
+            <button type="submit">Register</button>
+        </form>
+        <form id="verifyForm" hidden>
+            <h3>Verify your email</h3>
+            <input type="text" id="code" placeholder="Verification code" maxlength="6" required>
+            <button type="submit">Verify</button>
+        </form>
+        <p id="message"></p>
+        </div>
     <!-- JavaScript for Register page -->
     <script src="js/register.js"></script>
 </body>
