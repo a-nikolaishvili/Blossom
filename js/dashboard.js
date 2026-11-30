@@ -163,6 +163,10 @@ function createShopItem(item) {
     card.type = "button";
     var image = document.createElement("img");
     image.src = relativePath(item.image_path).replace("assets/", "assets/icons/").replace(".png", "-icon.png");
+    if(item.image_path === "/home/cs307-user/app/assets/watering-can.png") {
+        card.title = "Be proactive and stay on top of things! A bought watering can will save your streak for a day!";
+    }
+    
 
     image.className = "item-image";
     image.alt = item.item_name;
