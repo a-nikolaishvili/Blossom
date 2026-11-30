@@ -2,11 +2,186 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="keywords" content="COMP307 project blossom app">
+    <meta name="description" content="COMP 307 Project: Blossom Landing Page">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="css/landing.css"
+    <link rel="stylesheet" href="css/stylesheet.css">
     <title>Blossom</title>
 </head>
 <body>
-    <h1>Welcome to Blossom</h1>
-    <button onclick="window.location.href='login.html'">Log in</button>
-    <button onclick="window.location.href='register.html'">Register</button>
+    <div>
+
+        <header class="landing-header">
+
+            <!-- Blossom logo -->
+             <a class="landing-logo" href="index.html" aria-label="Blossom home">
+                <img id="logo"  src="assets/icons/logo.png" class="logo" alt="Blossom">
+            </a>
+            
+            <nav class="landing-nav" aria-label="Main">
+                <ul>
+                    <li><a class="landing-link" href="#why-section">Why Blossom</a></li>
+                    <li><a class="landing-link" href="#about-section">About Us</a></li>
+                    <li><a class="landing-link" href="#contact-section">Contact Us</a></li>
+                    <li><a class="landing-link" href='login.html'>Log in</a></li>
+                    <li><a class="landing-link" href='register.html'>Register</a></li>
+                </ul>
+            </nav> 
+        </header>
+
+        <!-- Main -->
+        <main>
+            <section id="why-blossom" class="landing-section hero">
+                <div class="hero-text">
+
+                    <h1>
+                        <b> Mood tracker, task manager and goal setter all in one!</b>
+                    </h1>
+                    <p>
+                        Improve your mental health by developping healthy habits and watch your tree grow.
+                        Set daily tasks to complete and build consistency. Rate your mood and see your progress
+                        on the calendar. Build a streak, earn points and make your tree bloom!
+                        Buy decorations for your tree with the coins you earn.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a class="btn" href="register.html">Get Started!</a>
+                        <a class="btn" href=#what-blossom>Learn More</a>
+                    </div>
+                </div>
+
+                <div class="hero-photos">
+                    <img class="hero-photo" src="assets/treestages/treestage7.png" alt="Home Page">
+                    <img class="hero-photo" src="assets/icons/fairylights-icon.png" alt="Habits Page">
+                    <img class="hero-photo" src="assets/moods/Great.svg" alt="Calendar Page">
+
+                </div>
+            </section>
+
+            <section id="what-blossom" class="what-section">
+                <div class="features">
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <img src="assets/landingpage/tasks.svg" alt="Task Manager">
+                        </div>
+                        <h3>Manage your tasts</h3>
+                        <p>Organize and divide overwhelming tasks into manageabe and regular components</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <img src="assets/landingpage/agenda.svg" alt="Mood Tracker">
+                        </div>
+                        <h3>Track your mood</h3>
+                        <p>Become aware of patterns in your mood. Determine potential tiggers and supports.</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <img src="assets/landingpage/motivated.svg" alt="Motivation">
+                        </div>
+                        <h3>Keep yourself on track</h3>
+                        <p>Keep yourself on track and motivated using goals and streaks to visualize growth.</p>
+                    </div>
+                </div>
+
+                <div class="what-row">
+                    <div class="what-text">
+                        <h1>Blossom is for you!</h1>
+                        <p>Blossom is customizable to fit you! Create your own tasks on your own schedule.</p>
+                        <p>Any task is a big enough step, start slow and steady and adjust to your own pace.</p>
+                        <p>Watch as your mental health improves progressively, blossoming with your tree.
+                        If you miss a day, no worries! One day does not destroy all your progress. Simply water your streak!</p>
+                        <p class="motto">All progress is progress</p>
+                    </div>
+
+                    <div class="agenda-photo">
+                        <img src="assets/landingpage/motivated.svg" alt="Habit tracker page">
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="about-section" class="about-section">
+                <h1>About Us</h1>
+                <p class="about">
+                    We are a team of McGill students who built Blossom as a final project for our Comp307 course. We wanted
+                    to build a website to build and encourage healthy habits for everyone. Using a task manager, a mood tracker
+                    and a tree that grows, we believe it is an easy and accessible way to improve mental health.
+                </p>
+
+                <div class="team">
+                    <div class="member">
+                        <div class="member-photo">
+                            <img src="assets/landingpage/dev1.png" alt="Team member 1">
+                        </div>
+                        <h3>Emma Arnautu</h3>
+                        <p>Frontend Developer</p>
+                    </div>
+
+                    <div class="member">
+                        <div class="member-photo">
+                            <img src="assets/landingpage/dev2.png" alt="Team member 2">
+                        </div>
+                        <h3>Paige Braney</h3>
+                        <p>Frontend Developer</p>
+                    </div>
+
+                    <div class="member">
+                        <div class="member-photo">
+                            <img src="assets/landingpage/dev3.png" alt="Team member 3">
+                        </div>
+                        <h3>Ana Nikolaishvili</h3>
+                        <p>Backend Developer</p>
+                    </div>
+
+                    <div class="member">
+                        <div class="member-photo">
+                            <img src="assets/landingpage/dev4.png" alt="Team member 4">
+                        </div>
+                        <h3>Evelyne Pigeon</h3>
+                        <p>Backend Developer</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="contact-section" class="contact-section">
+                <h2>Any questions?</h2>
+                <p>Leave your name and email and we will get back you as soon as possible with answers and updates about Blossom.</p>
+
+                <form class="contact-form" action="" method="post">
+                    <label class="sr-only" for="contact-email">Email address: </label>
+                    <input type="email" id="contact-email" name="email" placeholder="Email address" required>
+
+                    <label class="sr-only" for="contact-name">Full name: </label>
+                    <input type="text" id="contact-name" name="name" placeholder="Full name" required> 
+
+                    <button type="submit">Subscribe!</button>
+                </form>
+            </section>
+
+            <section id="sign-up" class="message">
+                <h2>Help yourself blossom!</h2>
+                <p>Sign up today for free and start blossoming</p>
+            </section>
+
+            <footer class="landing-footer">
+                <nav class="footer-nav" aria-label="Footer">
+                    <ul>
+                        <li><a class="footer-link" href="#why-section">Why Blossom?</a></li>
+                        <li><a class="footer-link" href="#about-section">About us</a></li>
+                        <li><a class="footer-link" href="#contact-section">Contact</a></li>
+                        <li><a class="footer-link" href='login.html'>Login</a></li>
+                        <li><a class="footer-link" href='register.html'>Register</a></li>
+                    </ul>
+                </nav>
+
+                <div class="footer-line" aria-hidden="true"></div>
+            </footer>
+
+            
 </body>
 </html>
