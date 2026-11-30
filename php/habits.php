@@ -41,6 +41,7 @@
 //initialise db
 require_once "db.php";
 require_once __DIR__ . "/session.php";
+require_once __DIR__ . '/user_time.php';
 
 if (isset($_POST['ticket'])) {
     $ticketUser = check_ticket($_POST['ticket']);
@@ -199,7 +200,7 @@ function show_habits() : void
         exit;
     }
 
-    $curDayOfWeek = date('w'); //stores current day of the week: sunday = 0, monday = 1...
+    $curDayOfWeek = get_user_date($userID, 'today', 'w'); //stores current day of the week: sunday = 0, monday = 1...
 
     //send query: find all habits in category belonging to user that are active
     if ($categoryShown === '' || $categoryShown === 'All') {
@@ -211,7 +212,7 @@ function show_habits() : void
     }
 
     $habits = $query->fetchAll(PDO::FETCH_ASSOC);
-    $today = (new DateTime('today'))->format('Y-m-d');
+    $today = get_user_date($userID);
     $formattedHabits = [];
 
     foreach ($habits as $habit) {
@@ -264,7 +265,7 @@ function habit_done(): void
     $habit = $query->fetch();
 
     //check if done already
-    $today = (new DateTime('today'))->format('Y-m-d');
+    $today = get_user_date($userID);
     if ($habit['last_completion_date'] === $today) { //done today already, ignore, returns false if $habit[..] is null
         echo json_encode([
             'need_to_update' => 0
@@ -311,7 +312,7 @@ function habit_done(): void
         //daily goal reached: needs update
         $needsUpdate = 1;
         //check streak is continuous
-        $yesterday = (new DateTime('yesterday'))->format('Y-m-d');
+        $yesterday = get_user_date($userID, 'yesterday');
         if ($userData['last_streak_date'] === $yesterday) {
             $newStreak = (int)$userData['current_streak'] + 1;
             //calculate coins. 1.2 multiplier per week of streak
@@ -401,7 +402,7 @@ function habit_added(): void
     $habitName = trim($_POST["habit_name"] ?? "");
     $habitCategory = $_POST["habit_category"] ?? "";
 
-    $today = date('Y-m-d');
+    $today = get_user_date($userID);
 
     if (
         $userID === ""

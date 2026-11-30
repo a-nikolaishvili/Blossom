@@ -107,7 +107,7 @@ function store_log() : void {
         exit;
     }
 
-    $today = (new DATETIME('today'))->format('Y-m-d');
+    $today = get_user_date($userID);
 
     $query = $pdo->prepare("SELECT growth_stage FROM trees WHERE user_id = :id");
     $query->execute([
@@ -212,7 +212,7 @@ function show_log() : void {
         exit;
     }
 
-    if ($date < oldest_date_kept()) {
+    if ($date < oldest_date_kept($userID)) {
         echo json_encode(['error' => 'Log purged for this date']);
         exit;
     }
@@ -269,7 +269,7 @@ function show_logs() : void {
 
     $query->execute([
         'id' => $userID,
-        'oldest' => oldest_date_kept() 
+        'oldest' => oldest_date_kept($userID)
     ]);
     $logs = $query->fetchAll();
 
@@ -293,15 +293,15 @@ function show_logs() : void {
     exit;
 }
 
-function oldest_date_kept() : string {
-    return (new DateTime('today'))->modify('-' . (LOG_DAYS -1) .' days')->format('Y-m-d');
+function oldest_date_kept($userID) : string {
+    return get_user_date($userID, '-' . (LOG_DAYS - 1) . ' days');
 }
 function remove_old_logs($userID) : void {
     global $pdo;
     $query = $pdo->prepare("DELETE FROM daily_logs WHERE user_id = :id AND log_date < :oldest");
     $query->execute([
         'id' => $userID,
-        'oldest' => oldest_date_kept()
+        'oldest' => oldest_date_kept($userID)
     ]);
 }
 
