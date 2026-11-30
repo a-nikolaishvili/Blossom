@@ -42,14 +42,6 @@ require_once "db.php";
 require_once "session.php";
 require_once __DIR__ . '/user_time.php';
 
-$temp = check_ticket($_POST['ticket'] ?? '');
-if ($temp === null) {
-    http_response_code(401);
-    echo json_encode(['error' => 'Unauthorized']);
-    exit;
-}
-
-$_POST = array_merge($_POST, ['user_id' => $temp]);
 //method menu
 $method = '0';
 if (isset($_POST['functionName'])) {
@@ -77,7 +69,14 @@ switch ($method) {
 function buy() :void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $itemID = $_POST["item_id"] ?? "";
 
     if($userID == "" || $itemID == "") {
@@ -175,7 +174,14 @@ function buy() :void
 function toggle() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $itemID = $_POST["item_id"] ?? "";
 
     if($userID == "" || $itemID == "") {
@@ -221,14 +227,13 @@ function toggle() : void
 function show_coins() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
-
-    if($userID == "") {
-        $response = [
-            'error' => "Invalid user_id!",
-        ];
-        echo json_encode($response);
-        exit;
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
     }
 
     $query = $pdo->prepare("SELECT coins FROM users WHERE user_id = :user_id");
@@ -253,14 +258,13 @@ function show_coins() : void
 function show_streak() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
-
-    if($userID == "") {
-        $response = [
-            'error' => "Invalid user_id!",
-        ];
-        echo json_encode($response);
-        exit;
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
     }
 
     $query = $pdo->prepare("SELECT current_streak, last_streak_date, daily_goal, coins FROM users WHERE user_id = :user_id");
@@ -426,14 +430,13 @@ function show_streak() : void
 function show_shop() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
-
-    if($userID == "") {
-        $response = [
-            'error' => "Invalid user_id!",
-        ];
-        echo json_encode($response);
-        exit;
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
     }
 
     //determine how many items in shop

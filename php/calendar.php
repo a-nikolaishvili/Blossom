@@ -46,14 +46,7 @@ require_once "db.php";
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/user_time.php';
 
-if (isset($_POST['ticket'])) {
-    $ticketUser = check_ticket($_POST['ticket']);
-    if (!$ticketUser) {
-        echo json_encode(['error' => "Invalid Ticket"]);
-        exit;
-    }
-    $_POST['user_id'] =$ticketUser;
-}
+
 
 const LOG_DAYS = 30;
 
@@ -93,7 +86,14 @@ function store_log() : void {
         //  `tree_stage` int(11) DEFAULT NULL,
         //  `daily_goal` int(11) DEFAULT NULL,
         //  `goal_met` tinyint(1) NOT NULL DEFAULT 0
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $mood = $_POST["mood"] ?? "";
 
     // Optional temp and weather values
@@ -202,7 +202,14 @@ function store_log() : void {
  */
 function show_log() : void {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $date = $_POST["date"] ?? "";
 
     if($userID == "" || $date == "") {
@@ -251,14 +258,13 @@ function show_log() : void {
 }
 function show_logs() : void {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
-
-    if($userID == "") {
-        $response = [
-            'error' => "Invalid user_id!",
-        ];
-        echo json_encode($response);
-        exit;
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
     }
 
     $query = $pdo->prepare("

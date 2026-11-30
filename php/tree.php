@@ -12,16 +12,16 @@
 require_once "db.php";
 require_once __DIR__ . '/user_time.php';
 require_once __DIR__ . '/user_time.php';
+require_once __DIR__ . '/session.php';
 global $pdo;
 
-$userID = $_POST["user_id"] ?? "";
-
-if($userID == "") {
-    $response = [
-        'error' => "Invalid user ID",
-    ];
-    echo json_encode($response);
-    exit;
+$userID = 0;
+if (isset($_POST['ticket'])) {
+    $userID = check_ticket($_POST['ticket']);
+    if (!$userID) {
+        echo json_encode(['error' => "Invalid ticket"]);
+        exit;
+    }
 }
 
 $query = $pdo->prepare("SELECT growth_stage FROM trees WHERE user_id = :id");

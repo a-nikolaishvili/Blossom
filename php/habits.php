@@ -43,14 +43,6 @@ require_once "db.php";
 require_once __DIR__ . "/session.php";
 require_once __DIR__ . '/user_time.php';
 
-if (isset($_POST['ticket'])) {
-    $ticketUser = check_ticket($_POST['ticket']);
-    if (!$ticketUser) {
-        echo json_encode(['error' => "Invalid ticket"]);
-        exit;
-    }
-    $_POST['user_id'] = $ticketUser;
-}
 
 //switch case functions: habit-done(habitID, userID). habit-added(habit_name, habit_days, user_ID, habit_category). show-habits(category, userID).
 $method = strtoupper(trim($_POST['functionName'] ?? ''));
@@ -88,15 +80,15 @@ switch ($method) {
 function show_goal() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
-
-    if($userID == "") {
-        $response = [
-            'error' => "Invalid user_id!",
-        ];
-        echo json_encode($response);
-        exit;
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
     }
+
 
     $query = $pdo->prepare("SELECT daily_goal FROM users WHERE user_id = :user_id");
     $query->execute([
@@ -120,12 +112,19 @@ function show_goal() : void
 
 function store_goal() : void {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $newGoal = $_POST["new_goal"] ?? "";
 
-    if($userID == "" || $newGoal == "") {
+    if($newGoal == "") {
         $response = [
-            'error' => "Invalid user_id or goal value!",
+            'error' => "Invalid goal value!",
         ];
         echo json_encode($response);
         exit;
@@ -153,7 +152,14 @@ function habit_count()
 {
     //count habits done today, check if goal reached
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $date = $_POST["date"] ?? "";
 
     if($userID == "" || $date == "") {
@@ -190,7 +196,14 @@ function habit_count()
 function show_habits() : void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $categoryShown = $_POST["habit_category"] ?? "";
     if($userID == "" || $categoryShown == "") {
         $response = [
@@ -245,7 +258,14 @@ function habit_done(): void
     //get habit, check if done today (if so: break), else check if daily_goal met -> add streak + add coins + grow tree (new stage reached?
 
     //get POST vars + ensure habit belongs to user
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $habitID = $_POST["habit_id"] ?? "";
 
     if($userID == "" || $habitID == "") {
@@ -397,7 +417,14 @@ function habit_done(): void
 function habit_added(): void
 {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $habitDays = $_POST["habit_days"] ?? "";
     $habitName = trim($_POST["habit_name"] ?? "");
     $habitCategory = $_POST["habit_category"] ?? "";
@@ -471,7 +498,14 @@ function habit_added(): void
 
 function habit_delete(): void {
     global $pdo;
-    $userID = $_POST["user_id"] ?? "";
+    $userID = 0;
+    if (isset($_POST['ticket'])) {
+        $userID = check_ticket($_POST['ticket']);
+        if (!$userID) {
+            echo json_encode(['error' => "Invalid ticket"]);
+            exit;
+        }
+    }
     $habitID = $_POST["habit_id"] ?? "";
 
     if ($userID == "" || $habitID == "") {
