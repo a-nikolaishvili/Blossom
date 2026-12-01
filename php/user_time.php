@@ -1,4 +1,5 @@
 <?php
+//By Ana Nikolaishvili 261265490
 require_once __DIR__ . '/db.php';
 
 function get_user_date($userID, $day = 'today', $format = 'Y-m-d') {
