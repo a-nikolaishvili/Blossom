@@ -92,7 +92,9 @@ W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
 
 Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no code was copied from Claude.
 
-
-
+<h3>By Evelyne Pigeon Your ID here!</h3>
 
 weather icons by SPOcreativ; https://spoadr.itch.io/
+
+<h3>By Emma Arnautu Your ID here!</h3>
+
