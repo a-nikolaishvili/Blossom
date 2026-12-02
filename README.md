@@ -38,8 +38,15 @@ https://fall2026-comp307-group03.cs.mcgill.ca/.
         <td>Your scripts here!</td>
     </tr>
     <tr>
-        <td>Evelyne Pigeon<br>Your ID here!</td>
-        <td>Your scripts here!</td>
+        <td>Evelyne Pigeon<br>261298520</td>
+        <td>
+            <ul>
+                <li>habits.php</li>
+                <li>shop.php</li>
+                <li>tree.php</li>
+                <li>calendar.php</li>
+            </ul>
+        </td>
     </tr>
 </table>
 
@@ -92,9 +99,18 @@ W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
 
 Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no code was copied from Claude.
 
-<h3>By Evelyne Pigeon Your ID here!</h3>
+<h3>By Evelyne Pigeon 261298520</h3>
 
-weather icons by SPOcreativ; https://spoadr.itch.io/
+Weather icons by SPOcreativ on itch.io; https://spoadr.itch.io/
+    Free/No attribution necessary.
+
+I followed PHP examples provided in lecture notes and seen on w3Schools and geeksforgeeks. Specifically:
+
+ - Fetch API learnt from W3Schools :  https://www.w3schools.com/js/js_api_fetch.asp
+
+LLMs were used to help create a test.html to test php functions, did not generate any of the code in the php files.
+
+
 
 <h3>By Emma Arnautu Your ID here!</h3>
 

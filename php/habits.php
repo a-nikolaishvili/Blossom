@@ -1,5 +1,5 @@
 <?php
-//Evelyne Pigeon, 261298520
+//By Evelyne Pigeon 261298520
 /**To call: use POST with functionName = (SHOW_HABITS,HABIT_DONE,HABIT_ADDED) and parameters needed:
  * SHOW_GOAL :
  *      Input parameters: "functionName", "user_id",

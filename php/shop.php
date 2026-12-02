@@ -1,5 +1,5 @@
 <?php
-//Evelyne Pigeon, 261298520
+//By Evelyne Pigeon 261298520
 /**To call: use POST with functionName = ... and parameters needed:
  *  BUY:
  *      Input parameters: "user_id", "item_id"

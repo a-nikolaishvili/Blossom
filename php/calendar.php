@@ -1,5 +1,5 @@
 <?php
-//Evelyne Pigeon, 261298520
+//By Evelyne Pigeon 261298520
 /**To call: use POST with functionName
  * STORE_LOG: stores a log for given user and data, WILL OVERWRITE PREVIOUS LOG OF THE SAME DAY!
  *      Input parameters: "user_id", "mood", "weather", "temperature"
