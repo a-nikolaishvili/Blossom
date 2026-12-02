@@ -1,11 +1,47 @@
 <h1>COMP 307 Project</h1>
 <h2>Blossom: A tool that helps combat mental health issues</h2>
 
-weather icons by SPOcreativ; https://spoadr.itch.io/
+URL to the running website:
+https://fall2026-comp307-group03.cs.mcgill.ca/.
 
-
-
-
+<h3>Table of Members</h3>
+<table>
+    <tr>
+        <td>Member</td>
+        <td>Scripts</td>
+    </tr>
+    <tr>
+        <td>Emma Arnautu<br>Your ID here!</td>
+        <td>Your scripts here!</td>
+    </tr>
+    <tr>
+        <td>Paige Braney<br>261231409</td>
+        <td>
+            <ul>
+                <li>stylesheet.css</li>
+                <li>homepage.html</li>
+                <li>dashboard.css</li>
+                <li>habits.html</li>
+                <li>habits.css</li>
+                <li>habits.js</li>
+                <li>settings.html</li>
+                <li>settings.css</li>
+                <li>settings.js</li>
+                <li>change-password.html</li>
+                <li>change-password.css</li>
+                <li>change-password.js</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td>Ana Nikolaishvili<br>Your ID here!</td>
+        <td>Your scripts here!</td>
+    </tr>
+    <tr>
+        <td>Evelyne Pigeon<br>Your ID here!</td>
+        <td>Your scripts here!</td>
+    </tr>
+</table>
 
 <h3>By Ana Nikolaishvili 261265490</h3>
 <b>No code was directly copied but these are example that were used as inspiration</b><br>
@@ -54,3 +90,8 @@ All HTML, CSS, and JS was learned from
 W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
 
 Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no code was copied from Claude.
+
+
+
+
+weather icons by SPOcreativ; https://spoadr.itch.io/
