@@ -78,6 +78,7 @@ settings.svg.
 
 On the habits page:
 square.svg,
+check-square.svg,
 trash-2.svg.
 
 On the settings page:
