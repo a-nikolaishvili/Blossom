@@ -46,6 +46,13 @@ html, body {
     width: auto;
 }
 
+/* Blosson logo with link back to landing page */
+.logo-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /* Nickname and avatar */
 .user {
     display: flex;
