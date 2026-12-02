@@ -1,4 +1,7 @@
+// By Paige Braney 261231409
+
 // JavaScript for Habits page
+
 // Show today's habits, let the user tick them off, and add new habits
 
 // Store file paths
@@ -290,7 +293,7 @@ async function markDone(habitId, button) {
 
             // need_to_update is 1 when this habit reached the daily goal
             if (Number(result.need_to_update) === 1) {
-                setMessage("message", "Daily goal reached! Check your dashboard for your coins and streak.", true);
+                setMessage("message", "Daily goal reached! Save your progress by selecting mood in Calendar!", true);
             }
         }
 

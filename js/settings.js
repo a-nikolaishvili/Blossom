@@ -1,23 +1,25 @@
-// JS for Settings page: Shows the username, checks the login, and handles logging out
+// By Paige Braney 261231409
+
+// JavaScript for Settings page: Shows the username, checks the login, and handles logging out
 
 // Store file paths
 const SESSION_URL = "php/session.php";
 const LOGIN_URL = "php/login.php";
 
-// Clears the saved login and goes back to the login page
+// Clear the saved login and goes back to the login page
 function goToLogin() {
     localStorage.removeItem("ticket");
     localStorage.removeItem("username");
     window.location.href = "login.html";
 }
 
-// Shows username in the header
+// Show username in the header
 function displayProfile() {
     const username = localStorage.getItem("username");
     document.getElementById("nickname").textContent = "@" + (username || "User");
 }
 
-// Makes sure the user is logged in, otherwise sends them to the login page
+// Make sure the user is logged in, otherwise send them to the login page
 async function checkSession() {
 
     // Get ticket from local storage

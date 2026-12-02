@@ -1,4 +1,6 @@
-// JS for Change Password page: Shows the username, checks the login, and changes the password
+// By Paige Braney 261231409
+
+// JavaScript for Change Password page: Show the username, check the login, and change the password
 
 // Store file paths
 const SESSION_URL = "php/session.php";
