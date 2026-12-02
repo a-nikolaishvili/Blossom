@@ -1,12 +1,5 @@
-# Comp307_project
-Final Project Mental Health 
-
-calendar.svg, check-circle.svg,
-home.svg, settings.svg icons used in
-the navigation bar were downloaded 
-from 
-Feather: https://feathericons.com/.
-
+<h1>COMP 307 Project</h1>
+<h2>Blossom: A tool that helps combat mental health issues</h2>
 
 weather icons by SPOcreativ; https://spoadr.itch.io/
 
@@ -34,3 +27,30 @@ https://open-meteo.com/en/docs
 
 Location JS inspired from:
 https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
+
+<h3>By Paige Braney 261231409</h3>
+
+I was one of the two font-end developers for this project.
+
+The following icons were downloaded from Feather: https://feathericons.com/.
+
+In the navigation bar:
+home.svg,
+check-circle.svg,
+calendar.svg,
+settings.svg.
+
+On the habits page:
+square.svg,
+trash-2.svg.
+
+On the settings page:
+lock.svg,
+log-out.svg.
+
+Hex codes for colours were picked using The Color Harmony Generator: https://www.colorharmonygenerator.com/.
+
+All HTML, CSS, and JS was learned from 
+W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
+
+Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no code was copied from Claude.
