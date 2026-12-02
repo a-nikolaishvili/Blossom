@@ -30,9 +30,9 @@ https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
 
 <h3>By Paige Braney 261231409</h3>
 
-I was one of the two font-end developers for this project.
+I was one of the two frontend developers for this project.
 
-The following icons were downloaded from Feather: https://feathericons.com/.
+The following icons were downloaded from Feather: https://feathericons.com/ (open source).
 
 In the navigation bar:
 home.svg,
