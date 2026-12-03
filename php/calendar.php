@@ -2,10 +2,10 @@
 //By Evelyne Pigeon 261298520
 /**To call: use POST with functionName
  * STORE_LOG: stores a log for given user and data, WILL OVERWRITE PREVIOUS LOG OF THE SAME DAY!
- *      Input parameters: "user_id", "mood", "weather", "temperature"
+ *      Input parameters: "mood", "weather", "temperature"
  *
  *  SHOW_LOG: for a single day
- *       Input parameters: "user_id", "date"
+ *       Input parameters: "date"
  *          Returns:
  *                $response =
  *                      'mood' =>
@@ -16,7 +16,7 @@
  *                      'goal_met' =>
  *
  *   SHOW_LOGS: for all days
- *        Input parameters: "user_id"
+ *        Input parameters:
  *           Returns:
  *                 $response =
  *                      'entries'=>
@@ -45,8 +45,6 @@
 require_once "db.php";
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/user_time.php';
-
-
 
 const LOG_DAYS = 30;
 
@@ -212,7 +210,7 @@ function show_log() : void {
     }
     $date = $_POST["date"] ?? "";
 
-    if($userID == "" || $date == "") {
+    if($date == "") {
         $response = [
             'error' => "Invalid user_id or date!",
         ];

@@ -2,40 +2,45 @@
 //By Evelyne Pigeon 261298520
 /**To call: use POST with functionName = (SHOW_HABITS,HABIT_DONE,HABIT_ADDED) and parameters needed:
  * SHOW_GOAL :
- *      Input parameters: "functionName", "user_id",
+ *      Input parameters: "functionName",
  *           $response =
  *               'error'|'goal' => error message or goal value
  *  STORE_GOAL :
- *       Input parameters: "functionName", "user_id", "new_goal"
+ *       Input parameters: "functionName","new_goal"
  *            $response =
  *                'error' | 'status' = 1 => error message or nothing if succeeds
  *
  * HABIT_DONE: marks a habit as done
- *      Input parameters: "functionName", "user_id", "habit_id"
+ *      Input parameters: "functionName", "habit_id"
  *      Returns:
  *          $response =
  *              'need_to_update' => 0|1, change in coins, tree growth, streak, etc...
  *              'habit_count' => habits done today by user (useful debugging)
  *
  *  HABIT_ADDED:
- *       Input parameters: "functionName", "user_id", "habit_days", "habit_name", "habit_category"
+ *       Input parameters: "functionName", "habit_days", "habit_name", "habit_category"
  *          $response =
  *              'success' => 0|1
  *              'error'|'habit_id => "..."
  *
  * HABIT_COUNT:
- *      Input parameters: "functionName", "user_id", "date"
+ *      Input parameters: "functionName","date"
  *          $response =
  *              'count' =>
  *
  *  SHOW_HABITS:
- *       Input parameters: "functionName", "user_id", "habit_category"
+ *       Input parameters: "functionName", "habit_category"
  *       Returns:
  *           $response =
  *               'habits' =>
  *                     'habit_id' =>
  *                     'habit_name' =>
  *                     'is_done' => 0|1
+ *
+ *  HABIT_DELETE:
+ *       Input parameters: "functionName","habit_id"
+ *           $response =
+ *               'status' => 0|1
  */
 
 //initialise db
@@ -205,7 +210,7 @@ function show_habits() : void
         }
     }
     $categoryShown = $_POST["habit_category"] ?? "";
-    if($userID == "" || $categoryShown == "") {
+    if($categoryShown == "") {
         $response = [
             'error' => "Invalid user_id or category!"
         ];
@@ -284,7 +289,7 @@ function habit_done(): void
     $query->execute(['id' => $habitID]);
     $habit = $query->fetch();
 
-    //check if done already
+    //check if done already, doesn't allow user to "check" same habit 4 different times in a day
     $today = get_user_date($userID);
     if ($habit['last_completion_date'] === $today) { //done today already, ignore, returns false if $habit[..] is null
         echo json_encode([
@@ -312,14 +317,14 @@ function habit_done(): void
     $query->execute(['id' => $userID]);
     $userData = $query->fetch();
 
-    //count habits done today, check if goal reached
+    //count habits done today to check if daily goal reached
     $query = $pdo->prepare("
         SELECT COUNT(*) 
             FROM habits 
         WHERE user_id = :id 
             AND is_active = 1 
             AND last_completion_date = :today
-");
+    ");
 
     $query->execute([
         'today' => $today,
@@ -367,7 +372,6 @@ function habit_done(): void
                 'today' => $today,
                 'id' => $userID,
                 'coins' => $newCoins]);
-
         }
 
         //tree

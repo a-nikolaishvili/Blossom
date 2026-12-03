@@ -1,7 +1,7 @@
 <?php
 //By Evelyne Pigeon 261298520
 /**
- * Input parameters: user_id
+ * Input parameters:
  * Returns:
  * $response =
  *      'treepath' => image path for tree from asset

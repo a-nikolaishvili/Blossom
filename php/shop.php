@@ -2,32 +2,32 @@
 //By Evelyne Pigeon 261298520
 /**To call: use POST with functionName = ... and parameters needed:
  *  BUY:
- *      Input parameters: "user_id", "item_id"
+ *      Input parameters: "item_id"
  *      Returns:
  *          $response =
  *              'status' => 0|1 (failed|succeeded)
  *              'message' => "Item bought!" | "Error: Decoration already bought!","Error: Tree not in final stage!", "Error: Not enough coins!"
  *  TOGGLE:
- *       Input parameters: "user_id", "item_id"
+ *       Input parameters: "item_id"
  *       Returns:
  *           $response =
  *               'status' => 0|1, failed (item not owned) or succeeded
  *
  *  SHOW_COINS:
- *       Input parameters: "user_id"
+ *       Input parameters:
  *       Returns:
  *           $response =
  *               'coins' => number of coins user has
  *
  *   SHOW_STREAK:
- *        Input parameters: "user_id"
+ *        Input parameters:
  *        Returns:
  *            $response =
  *                'streak' => streak number
  *                'consumed' => 0|1 was a watering can consumed to save streak?
  *
  *  SHOW_SHOP:
- *       Input parameters: "user_id"
+ *       Input parameters:
  *       Returns:
  *           $response =
  *               'elements' =>
@@ -184,7 +184,7 @@ function toggle() : void
     }
     $itemID = $_POST["item_id"] ?? "";
 
-    if($userID == "" || $itemID == "") {
+    if($itemID == "") {
         $response = [
             'error' => "Invalid user_id or item_id!",
         ];

@@ -82,13 +82,15 @@ By Evelyne Pigeon 261298520
 
 Weather icons by SPOcreativ on itch.io; https://spoadr.itch.io/
     Free/No attribution necessary.
+Tree drawings, decorations, streak icons were hand drawn.
 
 I followed PHP examples provided in lecture notes and seen on w3Schools and geeksforgeeks. Specifically:
-
  - Fetch API learnt from W3Schools :  https://www.w3schools.com/js/js_api_fetch.asp
 
-LLMs were used to help create a test.html to test PHP functions, did not generate any of the code in the PHP files.
+I followed the parameterized queries examples from the owasp cheatsheet to protect against SQL injection and to correctly pass date values:
+https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 
+LLMs were used to help create a test.html to test PHP functions and help debug, did not generate any of the code in the PHP files.
 
 
 By Emma Arnautu Your ID here!
