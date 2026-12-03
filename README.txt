@@ -9,7 +9,7 @@ URL to the running website: https://fall2026-comp307-group03.cs.mcgill.ca/
 Table of Members
 
     Emma Arnautu      |      Paige Braney      |      Ana Nikolaishvili      |      Evelyne Pigeon
-    Your ID !         |      261231409         |      Your ID !              |      261298520
+    261239996         |      261231409         |      261265490              |      261298520
 ---------------------------------------------------------------------------------------------------
   Your scripts here!  |   stylesheet.css       |   Your scripts here!        |   habits.php
                       |   homepage.html        |                             |   shop.php
@@ -93,5 +93,5 @@ https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sh
 LLMs were used to help create a test.html to test PHP functions and help debug, did not generate any of the code in the PHP files.
 
 
-By Emma Arnautu Your ID here!
+By Emma Arnautu 261239996
 Your citations here!
