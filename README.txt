@@ -11,12 +11,12 @@ Table of Members
     Emma Arnautu      |      Paige Braney      |      Ana Nikolaishvili      |      Evelyne Pigeon
     261239996         |      261231409         |      261265490              |      261298520
 ---------------------------------------------------------------------------------------------------
-  Your scripts here!  |   stylesheet.css       |   Your scripts here!        |   habits.php
-                      |   homepage.html        |                             |   shop.php
-                      |   dashboard.css        |                             |   tree.php
-                      |   habits.html          |                             |   calendar.php
-                      |   habits.css           |                             |
-                      |   habits.js            |                             |
+  index.html          |   stylesheet.css       |   Your scripts here!        |   habits.php
+  calendar.html       |   homepage.html        |                             |   shop.php
+  landing.css.        |   dashboard.css        |                             |   tree.php
+  login.css           |   habits.html          |                             |   calendar.php
+  calendar.js         |   habits.css           |                             |
+  calendar_react.js   |   habits.js            |                             |
                       |   settings.html        |                             |
                       |   settings.css         |                             |
                       |   settings.js          |                             |
@@ -94,4 +94,37 @@ LLMs were used to help create a test.html to test PHP functions and help debug, 
 
 
 By Emma Arnautu 261239996
-Your citations here!
+Front end Developer.
+Icons were all downloaded from SVGRepo, an open-liscenced vector library:
+https://www.svgrepo.com/
+
+Landing Page:
+/assets/landingPage/agenda.svg
+/assets/landingPage/motivated.svg
+/assets/landingPage/tasks.svg
+/assets/landingPage/tracker.svg
+
+Calendar Page:
+/assets/moods/Great.svg
+/assets/moods/Good.svg
+/assets/moods/Ok.svg
+/assets/moods/Sad.svg
+/assets/moods/Awful.svg
+
+HTML, CSS, JS
+W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material and help from teammates.
+Videos: 10 modern layouts in 1 line of CSS: https://www.youtube.com/watch?v=qm0IfG1GyZU&t=185s
+
+React-Calendar component:
+Used the documentation: https://www.npmjs.com/package/react-calendar
+Used GeeksforGeeks: https://www.geeksforgeeks.org/reactjs/event-calendar-using-react/
+Watched videos: https://www.youtube.com/watch?v=_Og5aDRmWfk
+Learned React at CodElle Concordia Web Development Workshop: I used their private slides as a guide on React basics.
+
+AI Disclosure:
+Using Claude to debug JavaScript for the calendar page. Used to debug syntax and logic errors
+to fetch data from backend. Also used to figure out how to display a mood on the calendar and 
+getting the mood from the day selected on the calendar.
+Overall, I would say it is less than 30%, and most of the changes used from the AI suggestion came from my original, albeit 
+buggy, code.
+
