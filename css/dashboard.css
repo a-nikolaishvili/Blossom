@@ -285,6 +285,7 @@
         min-width: 0;
     }
 
+    /* Shop */
     .shop {
         gap: clamp(10px, 1.5vw, 24px);
         margin-top: clamp(16px, 2.5vw, 40px);

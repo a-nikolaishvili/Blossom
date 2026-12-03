@@ -486,6 +486,7 @@
     color: #4a3a3a; /* Dusty brown */
 }
 
+/* Hovering over the cancel button */
 .cancel-button:hover {
     background: #e6e2d9; /* Yellowish white */
 }
