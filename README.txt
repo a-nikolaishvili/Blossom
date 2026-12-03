@@ -1,0 +1,95 @@
+COMP 307 Project
+
+Team: The Lorax Speaks for the Trees
+
+Blossom: A tool that helps combat mental health issues
+
+URL to the running website: https://fall2026-comp307-group03.cs.mcgill.ca/
+
+Table of Members
+
+    Emma Arnautu      |      Paige Braney      |      Ana Nikolaishvili      |      Evelyne Pigeon
+    Your ID !         |      261231409         |      Your ID !              |      261298520
+---------------------------------------------------------------------------------------------------
+  Your scripts here!  |   stylesheet.css       |   Your scripts here!        |   habits.php
+                      |   homepage.html        |                             |   shop.php
+                      |   dashboard.css        |                             |   tree.php
+                      |   habits.html          |                             |   calendar.php
+                      |   habits.css           |                             |
+                      |   habits.js            |                             |
+                      |   settings.html        |                             |
+                      |   settings.css         |                             |
+                      |   settings.js          |                             |
+                      |   change-password.html |                             |
+                      |   change-password.css  |                             |
+                      |   change-password.js   |                             |
+
+
+
+By Ana Nikolaishvili 261265490
+No code was directly copied but these are example that were used as inspiration
+
+Returns a date using the user's saved timezone.
+Uses PHP DateTimeZone and DateTimeImmutable.
+Reference:
+https://www.php.net/manual/en/datetimeimmutable.construct.php
+https://www.php.net/manual/en/datetimezone.construct.php
+
+PHP and SQL reference:
+https://www.w3schools.com/
+Especially for PDO calls:
+https://learningphp.org/lessons/08-working-with-databases
+
+Weather reference:
+Weather codes, examples that were adapted
+https://open-meteo.com/en/docs
+
+Location JS inspired from:
+https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
+
+By Paige Braney 261231409
+
+I was one of the two frontend developers for this project.
+
+The following icons were downloaded from Feather: https://feathericons.com/ (open source).
+
+In the navigation bar:
+home.svg
+check-circle.svg
+calendar.svg
+settings.svg
+
+On the habits page:
+square.svg
+check-square.svg
+trash-2.svg
+
+On the settings page:
+lock.svg
+log-out.svg
+
+Hex codes for colours were picked using The Color Harmony Generator:
+https://www.colorharmonygenerator.com/
+
+All HTML, CSS, and JS was learned from
+W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
+
+Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting
+and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no
+code was copied from Claude.
+
+By Evelyne Pigeon 261298520
+
+Weather icons by SPOcreativ on itch.io; https://spoadr.itch.io/
+    Free/No attribution necessary.
+
+I followed PHP examples provided in lecture notes and seen on w3Schools and geeksforgeeks. Specifically:
+
+ - Fetch API learnt from W3Schools :  https://www.w3schools.com/js/js_api_fetch.asp
+
+LLMs were used to help create a test.html to test PHP functions, did not generate any of the code in the PHP files.
+
+
+
+By Emma Arnautu Your ID here!
+Your citations here!
