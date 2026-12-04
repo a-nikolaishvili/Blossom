@@ -1,3 +1,4 @@
+/* Emma Arnautu 261239996 */
 const root = document.getElementById("calendar-root");
 
 // Fetch Data

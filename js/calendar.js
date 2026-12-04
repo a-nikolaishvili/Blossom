@@ -1,3 +1,5 @@
+/* Emma Arnautu 261239996 */
+
 /* Paths to relevant PHP files */
 const API = {
     calendar: "php/calendar.php",

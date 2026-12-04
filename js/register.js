@@ -1,3 +1,5 @@
+/* Emma Arnautu 261239996 */
+
 var email = "";
 var message = document.getElementById("message");
 var register = document.getElementById("registerForm");

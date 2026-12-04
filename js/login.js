@@ -1,3 +1,5 @@
+/* Emma Arnautu 261239996 */
+
 var login = document.getElementById("loginForm");
 var forgot = document.getElementById("forgotForm");
 var reset = document.getElementById("resetForm");
