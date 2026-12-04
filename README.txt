@@ -19,10 +19,10 @@ Table of Members
   login.css           |   habits.html          |     login.php               |   calendar.php
   calendar.js         |   habits.css           |     register.php            |
   calendar_react.js   |   habits.js            |     weather.php             |
-                      |   settings.html        |     db.php                  |
-                      |                        |     user_time               |
-                      |   settings.css         |     helped with:            |
-                      |   settings.js          |     dashboard.js            |
+  login.html          |   settings.html        |     db.php                  |
+  register.html       |                        |     user_time               |
+  login.js            |   settings.css         |     helped with:            |
+  register.js         |   settings.js          |     dashboard.js            |
                       |   change-password.html |     calendar.js             |
                       |   change-password.css  |     login.js                |
                       |   change-password.js   |     registration.js         |
