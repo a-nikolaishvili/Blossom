@@ -63,12 +63,12 @@ function send_email($email, $code, $subject) {
 
 /**
  * Creates a six-digit verification or password reset code
- * @param int $userId ID of the user
+ * @param int $user_id ID of the user
  * @param string $table Table used to store the code
  * @return string Generated six-digit code
  * @post The hashed code is stored with a 10-minute expiration
  */
-function create_code($userId, $table = 'email_verifications') {
+function create_code($user_id, $table = 'email_verifications') {
     global $pdo;
     if (!in_array($table, ['email_verifications', 'password_resets'], true)) {
         throw new InvalidArgumentException('Invalid code table');
@@ -77,19 +77,19 @@ function create_code($userId, $table = 'email_verifications') {
     $code = (string) random_int(100000, 999999);
     $hash = password_hash($code, PASSWORD_DEFAULT);
     $stmt = $pdo->prepare("INSERT INTO $table (user_id, code_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 10 MINUTE)) ON DUPLICATE KEY UPDATE code_hash = VALUES(code_hash), expires_at = VALUES(expires_at)");
-    $stmt->execute([$userId, $hash]);
+    $stmt->execute([$user_id, $hash]);
 
     return $code;
 }
 
 /**
  * Checks whether a verification or reset code is valid
- * @param int $userId ID of the user
+ * @param int $user_id ID of the user
  * @param string $code Code to validate
  * @param string $table Table containing the code
  * @return bool True if the code is valid, false otherwise
  */
-function check_code($userId, $code, $table = 'email_verifications') {
+function check_code($user_id, $code, $table = 'email_verifications') {
     global $pdo;
     if (!in_array($table, ['email_verifications', 'password_resets'], true)) {
         return false;
@@ -99,7 +99,7 @@ function check_code($userId, $code, $table = 'email_verifications') {
     }
 
     $stmt = $pdo->prepare("SELECT code_hash FROM $table WHERE user_id = ? AND expires_at > NOW()");
-    $stmt->execute([$userId]);
+    $stmt->execute([$user_id]);
     $hash = $stmt->fetchColumn();
 
     return $hash !== false && password_verify($code, $hash);
@@ -107,18 +107,18 @@ function check_code($userId, $code, $table = 'email_verifications') {
 
 /**
  * Deletes a user's verification or password reset code
- * @param int $userId ID of the user
+ * @param int $user_id ID of the user
  * @param string $table Table containing the code
  * @post The user's code is deleted if the table is valid
  */
-function delete_code($userId, $table = 'email_verifications') {
+function delete_code($user_id, $table = 'email_verifications') {
     global $pdo;
     if (!in_array($table, ['email_verifications', 'password_resets'], true)) {
         return;
     }
 
     $stmt = $pdo->prepare("DELETE FROM $table WHERE user_id = ?");
-    $stmt->execute([$userId]);
+    $stmt->execute([$user_id]);
 }
 
 
@@ -164,14 +164,14 @@ if ($action === 'register') {
     if ($user) {
         $stmt = $pdo->prepare("UPDATE users SET first_name = ?, last_name = ?, username = ?, password_hash = ? WHERE user_id = ? AND email_verified = 0");
         $stmt->execute([$firstName, $lastName, $username,$passwordHash, $user['user_id']]);
-        $userId = $user['user_id'];
+        $user_id = $user['user_id'];
     } else {
         $stmt = $pdo->prepare("INSERT INTO users(first_name, last_name, username, email, password_hash, email_verified) VALUES (?, ?, ?, ?, ?, 0)");
         $stmt->execute([$firstName, $lastName, $username,$email, $passwordHash]);
-        $userId = $pdo->lastInsertId();
+        $user_id = $pdo->lastInsertId();
     }
 
-    $code = create_code($userId);
+    $code = create_code($user_id);
 
     try {
         send_email($email, $code, 'Blossom Email Verification');
@@ -216,9 +216,9 @@ elseif ($action === 'change_password') {
     $ticket = $_POST['ticket'] ?? '';
     $currentPassword = $_POST['current_password'] ?? '';
     $newPassword = $_POST['new_password'] ?? '';
-    $userId = check_ticket($ticket);
+    $user_id = check_ticket($ticket);
 
-    if ($userId === null) {
+    if ($user_id === null) {
         output(false, 'Unauthorized', 401);
     }
 
@@ -227,7 +227,7 @@ elseif ($action === 'change_password') {
     }
 
     $stmt = $pdo->prepare("SELECT password_hash FROM users WHERE user_id = ?");
-    $stmt->execute([$userId]);
+    $stmt->execute([$user_id]);
     $oldHash = $stmt->fetchColumn();
 
     if (!$oldHash || !password_verify($currentPassword, $oldHash)) {
@@ -236,9 +236,9 @@ elseif ($action === 'change_password') {
 
     $newHash = password_hash($newPassword, PASSWORD_DEFAULT);
     $stmt = $pdo->prepare("UPDATE users SET password_hash = ? WHERE user_id = ?");
-    $stmt->execute([$newHash, $userId]);
+    $stmt->execute([$newHash, $user_id]);
     $stmt = $pdo->prepare("DELETE FROM tickets WHERE user_id = ?");
-    $stmt->execute([$userId]);
+    $stmt->execute([$user_id]);
 
     output(true, 'Password changed. Please log in again');
 }

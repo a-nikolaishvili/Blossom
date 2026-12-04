@@ -1,19 +1,19 @@
 <?php
 //By Ana Nikolaishvili 261265490
-require_once "db.php";
+require_once __DIR__ . '/db.php';
 
 /**
  * Creates a new authentication ticket after login
- * @param int $userId The ID of the logged-in user
+ * @param int $user_id The ID of the logged-in user
  * @return string The generated ticket
  * @post A hashed ticket is stored in the database with a 7-day expiration
  */
-function create_ticket($userId) {
+function create_ticket($user_id) {
     global $pdo;
     $ticket = bin2hex(random_bytes(32));
     $ticketHash = hash('sha256', $ticket);
     $stmt = $pdo->prepare("INSERT INTO tickets (user_id, ticket_code, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))");
-    $stmt->execute([$userId, $ticketHash]);
+    $stmt->execute([$user_id, $ticketHash]);
     return $ticket;
 }
 
@@ -29,8 +29,8 @@ function check_ticket(string $ticket): ?int {
     $ticketHash = hash('sha256', $ticket);
     $stmt = $pdo->prepare("SELECT user_id FROM tickets WHERE ticket_code = ?");
     $stmt->execute([$ticketHash]);
-    $userId = $stmt->fetchColumn();
-    return $userId === false ? null : (int) $userId;
+    $user_id = $stmt->fetchColumn();
+    return $user_id === false ? null : (int) $user_id;
 }
 
 /**
@@ -61,15 +61,15 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     $ticket = $_POST['ticket'] ?? '';
 
     if ($action == 'check') {
-        $userId = check_ticket($ticket);
+        $user_id = check_ticket($ticket);
 
-        if ($userId === null) {
+        if ($user_id === null) {
             http_response_code(401);
             echo json_encode(['valid' => false]);
         } else {
             echo json_encode([
                 'valid' => true,
-                'user_id' => $userId
+                'user_id' => $user_id
             ]);
         }
     } elseif ($action == 'logout') {

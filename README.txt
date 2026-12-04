@@ -20,7 +20,7 @@ Table of Members
   calendar.js         |   habits.css           |     register.php            |
   calendar_react.js   |   habits.js            |     weather.php             |
   login.html          |   settings.html        |     db.php                  |
-  register.html       |                        |     user_time               |
+  register.html       |                        |     user_time.php           |
   login.js            |   settings.css         |     helped with:            |
   register.js         |   settings.js          |     dashboard.js            |
                       |   change-password.html |     calendar.js             |
@@ -32,6 +32,10 @@ Table of Members
 By Ana Nikolaishvili 261265490
 Backend Developer
 No code was directly copied but these are example that were used as inspiration
+My PHP code was first tested using unit tests that later were deleted.
+The styling was taken from design patterns learned in comp 303, especially commenting.
+Some inspiration was also taken from design by contract, injections and etc...
+I did also have previous experience with php in past, therefore some styling was also taken from that.
 
 PHP Date and Timezone Management
 Used PHP DateTimeZone and DateTimeImmutable to retrieve dates according to the user's saved timezone.

@@ -127,7 +127,7 @@ function save_weather( int $user_id, string $date, string $weather, float $tempe
 }
 
 /**
- * @param int $user_id UserID
+ * @param int $user_id user_id
  * @param string|null $date Requested date, or null for today
  * @return array|null Stored weather or null
  */
@@ -138,9 +138,7 @@ function get_weather( int $user_id, ?string $date = null): ?array {
         if ($location === null) {
             return null;
         }
-        $timezone = new DateTimeZone($location['timezone']);
-        $date = new DateTime("now", $timezone);
-        $date = $date->format("Y-m-d");
+        $date = get_user_date($user_id);
     }
 
     $stmt = $pdo->prepare("
@@ -214,9 +212,7 @@ function set_weather(): void {
     foreach ($users as $user) {
         try {
             $user_id = (int) $user['user_id'];
-            $date = new DateTimeImmutable('now', new DateTimeZone($user['timezone']));
-
-            $date = $date->format('Y-m-d');
+            $date = get_user_date($user_id);
 
             if (get_weather($user_id, $date) !== null) {
                 continue;
