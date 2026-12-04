@@ -6,6 +6,8 @@ Blossom: A tool that helps combat mental health issues
 
 URL to the running website: https://fall2026-comp307-group03.cs.mcgill.ca/
 
+Github: https://github.com/emmaarnautu/Comp307_project
+
 Table of Members
 
     Emma Arnautu      |      Paige Braney      |      Ana Nikolaishvili      |      Evelyne Pigeon
@@ -90,7 +92,7 @@ I followed PHP examples provided in lecture notes and seen on w3Schools and geek
 I followed the parameterized queries examples from the owasp cheatsheet to protect against SQL injection and to correctly pass date values:
 https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 
-LLMs were used to help create a test.html to test PHP functions and help debug, did not generate any of the code in the PHP files.
+LLMs were used to help create habbittesting.html (specifically mapping to iterate over response elements) to test PHP functions and help debug, found on github and submission, not deployed on server. Was not used to generate any of the code in the PHP files.
 
 
 By Emma Arnautu 261239996
