@@ -34,7 +34,7 @@ Backend Developer
 No code was directly copied but these are example that were used as inspiration
 My PHP code was first tested using unit tests that later were deleted.
 The styling was taken from design patterns learned in comp 303, especially commenting.
-Some inspiration was also taken from design by contract, injections and etc...
+Some inspiration was also taken from design by contract, injections, for weather I used some inspiration from the Singleton design pattern, etc...
 I did also have previous experience with php in past, therefore some styling was also taken from that.
 
 PHP Date and Timezone Management
@@ -55,6 +55,7 @@ Location JS inspired from:
 https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
 JS learned from:
 https://www.w3schools.com/
+I coded some JS for testing purposed of my code that was used in test.html, the test file was later removed however some of the js code was used by my teammates as inspiration and/or starter. I have had other projects where I did use JS so most of my knowledge comes from there and the rest from w3school.
 
 AI disclosure:
 AI was used as a supplementary learning and research tool for the development process.
