@@ -13,26 +13,27 @@ Table of Members
     Emma Arnautu      |      Paige Braney      |      Ana Nikolaishvili      |      Evelyne Pigeon
     261239996         |      261231409         |      261265490              |      261298520
 ---------------------------------------------------------------------------------------------------
-  index.html          |   stylesheet.css       |   Your scripts here!        |   habits.php
-  calendar.html       |   homepage.html        |                             |   shop.php
-  landing.css.        |   dashboard.css        |                             |   tree.php
-  login.css           |   habits.html          |                             |   calendar.php
-  calendar.js         |   habits.css           |                             |
-  calendar_react.js   |   habits.js            |                             |
-                      |   settings.html        |                             |
-                      |   settings.css         |                             |
-                      |   settings.js          |                             |
-                      |   change-password.html |                             |
-                      |   change-password.css  |                             |
-                      |   change-password.js   |                             |
+  index.html          |   stylesheet.css       |     Fully completed:        |   habits.php
+  calendar.html       |   homepage.html        |     mail_config.php         |   shop.php
+  landing.css.        |   dashboard.css        |     session.php             |   tree.php
+  login.css           |   habits.html          |     login.php               |   calendar.php
+  calendar.js         |   habits.css           |     register.php            |
+  calendar_react.js   |   habits.js            |     weather.php             |
+                      |   settings.html        |     db.php                  |
+                      |   settings.css         |     helped with:            |
+                      |   settings.js          |     dashboard.js            |
+                      |   change-password.html |     calendar.js             |
+                      |   change-password.css  |     login.js                |
+                      |   change-password.js   |     registration.js         |
 
-
-
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
 By Ana Nikolaishvili 261265490
+Backend Developer
 No code was directly copied but these are example that were used as inspiration
 
-Returns a date using the user's saved timezone.
-Uses PHP DateTimeZone and DateTimeImmutable.
+PHP Date and Timezone Management
+Used PHP DateTimeZone and DateTimeImmutable to retrieve dates according to the user's saved timezone.
 Reference:
 https://www.php.net/manual/en/datetimeimmutable.construct.php
 https://www.php.net/manual/en/datetimezone.construct.php
@@ -45,9 +46,18 @@ https://learningphp.org/lessons/08-working-with-databases
 Weather reference:
 Weather codes, examples that were adapted
 https://open-meteo.com/en/docs
-
 Location JS inspired from:
 https://developer.mozilla.org/en-US/docs/Web/API/GeolocationCoordinates
+JS learned from:
+https://www.w3schools.com/
+
+AI disclosure:
+AI was used as a supplementary learning and research tool for the development process.
+Specifically, it was used to for example to choose OpenMeteo compared to other APIs. Also used it to help install mailer package as
+it wasn't connecting, as well as Gmail acting up. I also used AI to find a good source for server commands:
+https://www.digitalocean.com/community/tutorials/how-to-use-cron-to-automate-tasks-centos-8
+At no point I had to copy and paste code. AI was primarily used to support my understanding of technical concepts, rather than to provide complete solutions.
+-----------------------------------------------------------------------------------
 
 By Paige Braney 261231409
 
@@ -79,7 +89,7 @@ W3Schools: https://www.w3schools.com/ and COMP 307 lectures and material.
 Claude Sonnet 5.5 was used to help with debugging the JS and for help with minor formatting
 and styling issues with the HTML and CSS, but definitely not more than 30% of the code, and no
 code was copied from Claude.
-
+---------------------------------------------------------------------------------------------------
 By Evelyne Pigeon 261298520
 
 Weather icons by SPOcreativ on itch.io; https://spoadr.itch.io/
@@ -93,7 +103,7 @@ I followed the parameterized queries examples from the owasp cheatsheet to prote
 https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 
 LLMs were used to help create habbittesting.html (specifically mapping to iterate over response elements) to test PHP functions and help debug, found on github and submission, not deployed on server. Was not used to generate any of the code in the PHP files.
-
+--------------------------------------------------------------------------------------------------------
 
 By Emma Arnautu 261239996
 Front end Developer.
